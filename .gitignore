@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+
+# Runtime artifacts
+runs/
+ccrd_runs/
+*.log
+
+# Model weights (download: docs/WEIGHTS.md)
+*.pth
+*.pt

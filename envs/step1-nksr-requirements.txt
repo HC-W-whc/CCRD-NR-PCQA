@@ -1,0 +1,20 @@
+# step1 NKSR — validated with Python 3.10 + torch 2.7.0 + cu128
+# Install:
+#   conda create -n nksrtest python=3.10 -y
+#   conda run -n nksrtest pip install -r envs/step1-nksr-requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cu128
+--find-links https://data.pyg.org/whl/torch-2.7.0+cu128.html
+
+torch==2.7.0+cu128
+torchvision==0.22.0+cu128
+torch-scatter==2.1.2+pt27cu128
+
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+open3d==0.19.0
+pykdtree==1.4.3
+python-pycg==1.0.3
+pillow==12.2.0
+pyyaml==6.0.3
+tqdm==4.67.3

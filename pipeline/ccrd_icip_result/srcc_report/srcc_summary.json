@@ -1,0 +1,32 @@
+{
+  "scores_csv": "pipeline/ccrd_icip_result/icip_ccrd_scores.csv",
+  "score_col": "Q",
+  "samples": 90,
+  "global_srcc": 0.7347632658165688,
+  "rows": [
+    {
+      "scope": "dataset",
+      "name": "icip",
+      "samples": 90,
+      "srcc": 0.7347632658165688,
+      "abs_srcc": 0.7347632658165688,
+      "p_value": 1.6778257472488312e-16
+    },
+    {
+      "scope": "global",
+      "name": "ALL",
+      "samples": 90,
+      "srcc": 0.7347632658165688,
+      "abs_srcc": 0.7347632658165688,
+      "p_value": 1.6778257472488312e-16
+    },
+    {
+      "scope": "within_content_mean",
+      "name": "ALL",
+      "samples": 90,
+      "srcc": 0.8498346265457757,
+      "abs_srcc": 0.8498346265457757,
+      "p_value": NaN
+    }
+  ]
+}

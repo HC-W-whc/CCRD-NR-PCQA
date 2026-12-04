@@ -1,0 +1,32 @@
+{
+  "scores_csv": "pipeline/ccrd_sjtu_result/sjtu_ccrd_scores.csv",
+  "score_col": "Q",
+  "samples": 378,
+  "global_srcc": 0.7204878111412356,
+  "rows": [
+    {
+      "scope": "dataset",
+      "name": "sjtu",
+      "samples": 378,
+      "srcc": 0.7204878111412356,
+      "abs_srcc": 0.7204878111412356,
+      "p_value": 9.576676923066088e-62
+    },
+    {
+      "scope": "global",
+      "name": "ALL",
+      "samples": 378,
+      "srcc": 0.7204878111412356,
+      "abs_srcc": 0.7204878111412356,
+      "p_value": 9.576676923066088e-62
+    },
+    {
+      "scope": "within_content_mean",
+      "name": "ALL",
+      "samples": 378,
+      "srcc": 0.7773168656678089,
+      "abs_srcc": 0.7773168656678089,
+      "p_value": NaN
+    }
+  ]
+}
