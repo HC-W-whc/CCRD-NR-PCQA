@@ -160,6 +160,7 @@ Reporting convention: signed SRCC; pairs with fewer than 3 samples or zero varia
 | Dataset | SRCC |
 |---|---|
 | **SJTU-PCQA** (378) | **+0.7205** |
+| **WPC2.0** (400) | **+0.6754** |
 | **ICIP** (90) | **+0.7348** |
 
 Score tables and SRCC reports are in [`../ccrd_sjtu_result/`](../ccrd_sjtu_result/) and [`../ccrd_icip_result/`](../ccrd_icip_result/).

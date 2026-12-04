@@ -1,0 +1,32 @@
+{
+  "scores_csv": "pipeline/ccrd_wpc2_result/wpc2_ccrd_scores.csv",
+  "score_col": "Q",
+  "samples": 400,
+  "global_srcc": 0.6754309714435716,
+  "rows": [
+    {
+      "scope": "dataset",
+      "name": "wpc2",
+      "samples": 400,
+      "srcc": 0.6754309714435716,
+      "abs_srcc": 0.6754309714435716,
+      "p_value": 1.3247972477668418e-54
+    },
+    {
+      "scope": "global",
+      "name": "ALL",
+      "samples": 400,
+      "srcc": 0.6754309714435716,
+      "abs_srcc": 0.6754309714435716,
+      "p_value": 1.3247972477668418e-54
+    },
+    {
+      "scope": "within_content_mean",
+      "name": "ALL",
+      "samples": 400,
+      "srcc": 0.6923557692307692,
+      "abs_srcc": 0.6923557692307692,
+      "p_value": NaN
+    }
+  ]
+}

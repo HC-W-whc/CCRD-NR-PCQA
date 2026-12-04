@@ -5,12 +5,14 @@
 | [`CCRD/`](CCRD/) | **Portable end-to-end implementation** of the pd-only method (code; weights downloaded separately; 0 symlinks) |
 | [`ccrd_icip_result/`](ccrd_icip_result/) | CCRD results on ICIP (90 samples): score table + SRCC report |
 | [`ccrd_sjtu_result/`](ccrd_sjtu_result/) | CCRD results on SJTU (378 samples): score table + SRCC report |
+| [`ccrd_wpc2_result/`](ccrd_wpc2_result/) | CCRD results on WPC2.0 (400 samples): score table + SRCC report |
 
 Measured results (final scores and reports only, no intermediate artifacts):
 
 | Dataset | SRCC |
 |---|---|
 | SJTU (378) | **+0.7205** |
+| WPC2.0 (400) | **+0.6754** |
 | ICIP (90) | **+0.7348** |
 
 Entry point:

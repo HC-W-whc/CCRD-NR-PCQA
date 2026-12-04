@@ -40,6 +40,7 @@ pipeline/
 │   ├── step4_colour/           # single file (merged from e24/e25/e27/e28/e30/e38)
 │   └── step5_fusion/
 ├── ccrd_sjtu_result/           # scores + SRCC report on SJTU (378 samples)
+├── ccrd_wpc2_result/           # scores + SRCC report on WPC2.0 (400 samples)
 └── ccrd_icip_result/           # scores + SRCC report on ICIP (90 samples)
 docs/
 ├── WEIGHTS.md                  # download and placement of the three model weights
@@ -115,6 +116,7 @@ SRCC measured in the validation environment (scores and reports under `pipeline/
 | Dataset | SRCC |
 |---|---|
 | SJTU-PCQA (378) | **+0.7205** |
+| WPC2.0 (400) | **+0.6754** |
 | ICIP (90) | **+0.7348** |
 
 ## Comparison with prior methods
