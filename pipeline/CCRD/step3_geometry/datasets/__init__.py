@@ -3,6 +3,6 @@
 
 def build_dataset_from_cfg(*args, **kwargs):
     raise NotImplementedError(
-        "datasets.build_dataset_from_cfg is not available in pointmae_extractor. "
+        "datasets.build_dataset_from_cfg is not available in this package. "
         "Only feature extraction (model_builder) is supported."
     )

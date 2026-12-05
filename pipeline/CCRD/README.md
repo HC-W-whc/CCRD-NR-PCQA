@@ -17,7 +17,7 @@ python predict.py cloud.ply --work-dir runs/a --gpu 1
 python predict.py cloud.ply --force                  # ignore existing artifacts and rerun everything
 ```
 
-`predict.py` uses only the Python standard library and can run in any environment (it defaults to `base`). It launches each step as a `conda run -n <env>` subprocess and writes per-step logs to `<work>/logs/step{1..5}.log`. On success it prints:
+`predict.py` uses only the Python standard library and can run in any environment (it defaults to `ccrd-step5`). It launches each step as a `conda run -n <env>` subprocess and writes per-step logs to `<work>/logs/step{1..5}.log`. On success it prints:
 
 ```
 ================ Q = 0.0295606905150149 ================
@@ -47,15 +47,15 @@ The input does not need normalization, centering, or denoising; orientation and 
 
 The steps run in four conda environments (validated versions):
 
-| Step | Environment | Python | torch | Other key packages |
+| Step | Example env | Python | torch | Other key packages |
 |---|---|---|---|---|
-| step1 NKSR | `nksrtest` | 3.10.20 | 2.7.0+cu128 | open3d 0.19.0, pykdtree, bundled nksr |
-| step2 views | `pointmae` | 3.8.20 | 1.10.2+cu113 | open3d 0.17.0 |
-| step3 geometry | `pointmae` | same | same | timm 0.4.5, scipy 1.10.1 |
-| step4 color | `qualiclip` | 3.10.20 | 2.1.1+cu118 | pyiqa 0.1.16, plyfile |
-| step5 fusion | `base` | 3.13.5 | no GPU needed | pandas 2.3.3, scipy 1.16.2 |
+| step1 NKSR | `ccrd-step1` | 3.10.20 | 2.7.0+cu128 | open3d 0.19.0, pykdtree, bundled nksr |
+| step2 views | `ccrd-step23` | 3.8.20 | 1.10.2+cu113 | open3d 0.17.0 |
+| step3 geometry | `ccrd-step23` | same | same | timm 0.4.5, scipy 1.10.1 |
+| step4 color | `ccrd-step4` | 3.10.20 | 2.1.1+cu118 | pyiqa 0.1.16, plyfile |
+| step5 fusion | `ccrd-step5` | 3.13.5 | no GPU needed | pandas 2.3.3, scipy 1.16.2 |
 
-**The names above are the defaults used during validation, not a requirement**; override them with `--env-step1..5`. Per-step requirements are in [`../../envs/`](../../envs/); environment contents and CUDA/driver notes are in [`../../docs/ENVIRONMENT.md`](../../docs/ENVIRONMENT.md). **step2 and step3 must share the same environment** (step3 imports the same Point-MAE dependency chain).
+**The names above are examples and the defaults in `predict.py`**; override them with `--env-step1..5`. Per-step requirements are in [`../../envs/`](../../envs/); environment contents and CUDA/driver notes are in [`../../docs/ENVIRONMENT.md`](../../docs/ENVIRONMENT.md). **step2 and step3 must share the same environment** (step3 imports the same Point-MAE dependency chain).
 
 ## 4. Five steps and frozen formulas
 
@@ -120,15 +120,15 @@ The code is ~14 MiB (**0 symlinks**). The three model weights are not shipped (`
 Per-step CLIs (useful for debugging):
 
 ```bash
-conda run -n nksrtest  python step1_nksr_reconstruction/step1_run.py \
+conda run -n ccrd-step1  python step1_nksr_reconstruction/step1_run.py \
     --input Pd.ply --pr-out pr.ply --ps-out ps.ply --device cuda
-conda run -n pointmae  python step2_view_rendering/step2_run.py \
+conda run -n ccrd-step23  python step2_view_rendering/step2_run.py \
     --input Pd.ply --output-root OUT --dataset ccrd --sample-id X
-conda run -n pointmae  python step3_geometry/step3_run.py \
+conda run -n ccrd-step23  python step3_geometry/step3_run.py \
     --pd Pd.ply --pr pr.ply --ps ps.ply --out-dir OUT --device cuda
-conda run -n qualiclip  python step4_colour/step4_run.py \
+conda run -n ccrd-step4  python step4_colour/step4_run.py \
     --pd Pd.ply --membership OUT/patch_membership.npz --views-dir VIEWS --out-dir OUT
-conda run -n base       python step5_fusion/step5_run.py \
+conda run -n ccrd-step5       python step5_fusion/step5_run.py \
     --geometry OUT/patch_geometry.csv --colour OUT/e38_patch_scores.csv --out-dir OUT
 ```
 

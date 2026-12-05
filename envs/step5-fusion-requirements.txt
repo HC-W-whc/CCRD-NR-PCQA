@@ -1,7 +1,7 @@
 # step5 CPU-only fusion — any Python >=3.8
 # Install:
 #   conda create -n ccrd-step5 python=3.10 -y
-#   conda run -n ccrd-step5 pip install -r envs/step5-base-requirements.txt
+#   conda run -n ccrd-step5 pip install -r envs/step5-fusion-requirements.txt
 numpy
 pandas
 scipy

@@ -2,25 +2,25 @@
 
 These `requirements.txt` files are a **validated version combination**, not the only one; matching the Python/torch/CUDA major versions is enough.
 
-| File | Default env | Python | torch |
+| File | Example env | Python | torch |
 |---|---|---|---|
-| `step1-nksr-requirements.txt` | nksrtest | 3.10 | 2.7.0 + cu128 |
-| `step2-3-pointmae-requirements.txt` | pointmae | 3.8 | 1.10.2 + cu113 |
-| `step4-qualiclip-requirements.txt` | qualiclip | 3.10 | 2.1.1 + cu118 |
-| `step5-base-requirements.txt` | ccrd-step5 | ≥3.8 | not needed |
+| `step1-nksr-requirements.txt` | ccrd-step1 | 3.10 | 2.7.0 + cu128 |
+| `step2-3-point-mae-requirements.txt` | ccrd-step23 | 3.8 | 1.10.2 + cu113 |
+| `step4-colour-requirements.txt` | ccrd-step4 | 3.10 | 2.1.1 + cu118 |
+| `step5-fusion-requirements.txt` | ccrd-step5 | ≥3.8 | not needed |
 
 Install:
 
 ```bash
-conda create -n nksrtest  python=3.10 -y
-conda create -n pointmae   python=3.8  -y
-conda create -n qualiclip  python=3.10 -y
+conda create -n ccrd-step1  python=3.10 -y
+conda create -n ccrd-step23   python=3.8  -y
+conda create -n ccrd-step4  python=3.10 -y
 conda create -n ccrd-step5 python=3.10 -y
 
-conda run -n nksrtest  pip install -r envs/step1-nksr-requirements.txt
-conda run -n pointmae  pip install -r envs/step2-3-pointmae-requirements.txt
-conda run -n qualiclip pip install -r envs/step4-qualiclip-requirements.txt
-conda run -n ccrd-step5 pip install -r envs/step5-base-requirements.txt
+conda run -n ccrd-step1  pip install -r envs/step1-nksr-requirements.txt
+conda run -n ccrd-step23  pip install -r envs/step2-3-point-mae-requirements.txt
+conda run -n ccrd-step4 pip install -r envs/step4-colour-requirements.txt
+conda run -n ccrd-step5 pip install -r envs/step5-fusion-requirements.txt
 ```
 
 Notes:

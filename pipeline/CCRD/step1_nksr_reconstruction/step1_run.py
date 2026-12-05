@@ -9,7 +9,7 @@ Differences from the reference (wiring only):
   3. the device is selected by the CLI instead of a hard-coded cuda:0.
 
 Usage:
-    conda activate nksrtest
+    conda activate ccrd-step1
     python step1_run.py --input Pd.ply --pr-out pr.ply --ps-out ps.ply --device cuda
 """
 import os

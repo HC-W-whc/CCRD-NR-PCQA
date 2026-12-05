@@ -1,7 +1,7 @@
 # step4 color + LIQE — validated with Python 3.10 + torch 2.1.1 + cu118
 # Install:
-#   conda create -n qualiclip python=3.10 -y
-#   conda run -n qualiclip pip install -r envs/step4-qualiclip-requirements.txt
+#   conda create -n ccrd-step4 python=3.10 -y
+#   conda run -n ccrd-step4 pip install -r envs/step4-colour-requirements.txt
 --extra-index-url https://download.pytorch.org/whl/cu118
 
 torch==2.1.1+cu118

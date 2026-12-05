@@ -1,7 +1,7 @@
 # step2/3 rendering + Point-MAE — validated with Python 3.8 + torch 1.10.2 + cu113
 # Install:
-#   conda create -n pointmae python=3.8 -y
-#   conda run -n pointmae pip install -r envs/step2-3-pointmae-requirements.txt
+#   conda create -n ccrd-step23 python=3.8 -y
+#   conda run -n ccrd-step23 pip install -r envs/step2-3-point-mae-requirements.txt
 --extra-index-url https://download.pytorch.org/whl/cu113
 
 torch==1.10.2+cu113

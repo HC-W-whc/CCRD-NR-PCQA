@@ -9,7 +9,7 @@ Two NKSR reconstructions per sample (Pr + Ps), no coefficient tuning.
 
 Datasets: SJTU (378), ICIP (90), WPC (400)
 Usage:
-    conda activate pointmae
+    conda activate ccrd-step23
     python geometric_branch/run.py --dataset sjtu
     python geometric_branch/run.py --dataset icip
     python geometric_branch/run.py --dataset wpc

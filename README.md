@@ -47,36 +47,36 @@ docs/
 └── ENVIRONMENT.md              # environment contents, CUDA/driver notes
 envs/
 ├── step1-nksr-requirements.txt       # per-step pip requirements
-├── step2-3-pointmae-requirements.txt
-├── step4-qualiclip-requirements.txt
-└── step5-base-requirements.txt
+├── step2-3-point-mae-requirements.txt
+├── step4-colour-requirements.txt
+└── step5-fusion-requirements.txt
 ```
 
 ## Quick start
 
 ### 1. Environment
 
-The five steps run in four conda environments. **The names below are the defaults used during validation, not a requirement**; override them with `--env-step1..5`:
+The five steps run in four conda environments. **The names below are the example names used by the setup commands and the defaults in `predict.py`**; any environment names work via `--env-step1..5`:
 
-| Step | Default env | Python / torch |
+| Step | Example env | Python / torch |
 |---|---|---|
-| step1 NKSR | `nksrtest` | 3.10 / 2.7.0+cu128 |
-| step2/3 rendering & Point-MAE | `pointmae` | 3.8 / 1.10.2+cu113 |
-| step4 LIQE | `qualiclip` | 3.10 / 2.1.1+cu118 |
-| step5 fusion | `base` | any; numpy/pandas/scipy only |
+| step1 NKSR | `ccrd-step1` | 3.10 / 2.7.0+cu128 |
+| step2/3 rendering & Point-MAE | `ccrd-step23` | 3.8 / 1.10.2+cu113 |
+| step4 LIQE | `ccrd-step4` | 3.10 / 2.1.1+cu118 |
+| step5 fusion | `ccrd-step5` | any; numpy/pandas/scipy only |
 
 Per-step pip requirements are in `envs/`; each file already points at the official PyTorch / PyG indexes:
 
 ```bash
-conda create -n nksrtest  python=3.10 -y
-conda create -n pointmae   python=3.8  -y
-conda create -n qualiclip  python=3.10 -y
+conda create -n ccrd-step1  python=3.10 -y
+conda create -n ccrd-step23   python=3.8  -y
+conda create -n ccrd-step4  python=3.10 -y
 conda create -n ccrd-step5 python=3.10 -y
 
-conda run -n nksrtest  pip install -r envs/step1-nksr-requirements.txt
-conda run -n pointmae  pip install -r envs/step2-3-pointmae-requirements.txt
-conda run -n qualiclip pip install -r envs/step4-qualiclip-requirements.txt
-conda run -n ccrd-step5 pip install -r envs/step5-base-requirements.txt
+conda run -n ccrd-step1  pip install -r envs/step1-nksr-requirements.txt
+conda run -n ccrd-step23  pip install -r envs/step2-3-point-mae-requirements.txt
+conda run -n ccrd-step4 pip install -r envs/step4-colour-requirements.txt
+conda run -n ccrd-step5 pip install -r envs/step5-fusion-requirements.txt
 ```
 
 > `torch==...+cuXXX` and `torch-scatter` are not on the default PyPI index. The requirements files use `--extra-index-url` / `--find-links` to reach PyTorch / PyG. If no PyG wheel exists for your torch/CUDA combination, see [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md).

@@ -1,21 +1,21 @@
 # Runtime environments
 
-`predict.py` runs the five steps in separate conda environments. **The environment names below are the defaults used during validation**, not a requirement:
+`predict.py` runs the five steps in separate conda environments. **The names below are the example names used by the setup commands and the defaults in `predict.py`**; any names work via `--env-step1..5`:
 
-| Step | Default env | Purpose |
+| Step | Example env | Purpose |
 |---|---|---|
-| step1 | `nksrtest` | NKSR reconstruction (Pr + Ps) |
-| step2 | `pointmae` | six views + id maps |
-| step3 | `pointmae` | anchors + Point-MAE geometry scores |
-| step4 | `qualiclip` | color fields + LIQE |
-| step5 | `base` | pure CSV fusion (no GPU) |
+| step1 | `ccrd-step1` | NKSR reconstruction (Pr + Ps) |
+| step2 | `ccrd-step23` | six views + id maps |
+| step3 | `ccrd-step23` | anchors + Point-MAE geometry scores |
+| step4 | `ccrd-step4` | color fields + LIQE |
+| step5 | `ccrd-step5` | pure CSV fusion (no GPU) |
 
 If your environments use different names, override them with `--env-step1..5`:
 
 ```bash
 python predict.py cloud.ply \
-  --env-step1 my-nksr --env-step2 my-pointmae --env-step3 my-pointmae \
-  --env-step4 my-qualiclip --env-step5 my-python
+  --env-step1 my-nksr --env-step2 my-views --env-step3 my-views \
+  --env-step4 my-colour --env-step5 my-fusion
 ```
 
 `predict.py` itself uses only the Python standard library and can run in any environment; it only launches each step via `conda run -n <env>`.
@@ -34,21 +34,21 @@ The versions below are a **validation snapshot** (Linux x86_64), not a hard requ
 Per-step install lists are in [`../envs/`](../envs/) (`*-requirements.txt`); each file already contains the PyTorch / PyG `--extra-index-url` / `--find-links`:
 
 ```bash
-conda create -n nksrtest  python=3.10 -y
-conda create -n pointmae   python=3.8  -y
-conda create -n qualiclip  python=3.10 -y
+conda create -n ccrd-step1  python=3.10 -y
+conda create -n ccrd-step23   python=3.8  -y
+conda create -n ccrd-step4  python=3.10 -y
 conda create -n ccrd-step5 python=3.10 -y
 
-conda run -n nksrtest  pip install -r envs/step1-nksr-requirements.txt
-conda run -n pointmae  pip install -r envs/step2-3-pointmae-requirements.txt
-conda run -n qualiclip pip install -r envs/step4-qualiclip-requirements.txt
-conda run -n ccrd-step5 pip install -r envs/step5-base-requirements.txt
+conda run -n ccrd-step1  pip install -r envs/step1-nksr-requirements.txt
+conda run -n ccrd-step23  pip install -r envs/step2-3-point-mae-requirements.txt
+conda run -n ccrd-step4 pip install -r envs/step4-colour-requirements.txt
+conda run -n ccrd-step5 pip install -r envs/step5-fusion-requirements.txt
 ```
 
 - These requirements list direct dependencies only; pip resolves transitive ones. The pinned versions are a validated combination, not the only one.
 - If PyG has no `torch-scatter` wheel for your torch/CUDA combination, run
   `pip install torch-scatter --no-build-isolation` (requires a CUDA build environment), or switch to a torch series that has wheels.
-- With the default names above, steps 1–4 need no `--env-step*`; if step5 is named `ccrd-step5`, add `--env-step5 ccrd-step5` (or install numpy/pandas/scipy into `base` and keep the default).
+- If you create the environments with the names above (the defaults in `predict.py`), no `--env-step*` flags are needed; otherwise pass the five names explicitly.
 
 ## Common pitfalls
 

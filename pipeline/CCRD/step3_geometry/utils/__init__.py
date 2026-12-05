@@ -1,1 +1,1 @@
-# Minimal utils package for pointmae_extractor
+# Minimal utils package.

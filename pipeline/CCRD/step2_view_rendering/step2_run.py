@@ -12,7 +12,7 @@ plane +-1.2, holes <=5e-4*H*W and <=2px, foreground bbox crop margin=0.05,
 id_maps not hole-filled).
 
 Usage:
-    conda activate pointmae
+    conda activate ccrd-step23
     python step2_run.py --input Pd.ply --output-root DIR --dataset NAME --sample-id NAME
 Output:
     DIR/<dataset>_6v_views/<sample_id>/{px,nx,py,ny,pz,nz}.png

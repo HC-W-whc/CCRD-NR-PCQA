@@ -21,7 +21,7 @@ The RNG consumption order is frozen (it determines bit-identical anchors):
     anchor_union is fixed to "pd".
 
 Usage:
-    conda activate pointmae
+    conda activate ccrd-step23
     python step3_run.py --pd Pd.ply --pr Pr.ply --ps Ps.ply --out-dir DIR [--device cuda]
 Output (DIR/):
     patch_membership.npz   {'pd_idx': int64 [64,32]}  indices into the finite-filtered Pd array

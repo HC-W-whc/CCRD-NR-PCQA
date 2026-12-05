@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """CCRD end-to-end entry: one colored point cloud (.ply) -> predicted score Q.
 
-    Usage (runs in base; this file imports no heavy libraries):
+    Usage (this file imports no heavy libraries; it can run in any environment):
         python predict.py input.ply
         python predict.py input.ply --work-dir runs/foo --gpu 1 --force
 
 Pipeline (each step runs as a subprocess in its own conda env; logs are written per step):
-    step1  nksrtest   NKSR:  Pd -> Pr (standard reconstruction), Pr -> Ps (strong smoothing)
-    step2  pointmae   six orthographic views PNG + id_map
-    step3  pointmae   64 anchors + Point-MAE per-anchor geometry score G_l
-    step4  qualiclip  bilateral color field + LIQE per-anchor color score C_local_quality
-    step5  base       R_l / F_l fusion -> Q
+    step1  ccrd-step1   NKSR:  Pd -> Pr (standard reconstruction), Pr -> Ps (strong smoothing)
+    step2  ccrd-step23  six orthographic views PNG + id_map
+    step3  ccrd-step23  64 anchors + Point-MAE per-anchor geometry score G_l
+    step4  ccrd-step4   bilateral color field + LIQE per-anchor color score C_local_quality
+    step5  ccrd-step5   R_l / F_l fusion -> Q
 
 Work directory layout:
     <work>/step1/{pr,ps}.ply
@@ -151,11 +151,11 @@ def main() -> None:
     ap.add_argument("--dataset", default="ccrd", help="used only for directory/manifest naming")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--gpu", default=None, help="CUDA_VISIBLE_DEVICES, e.g. 0 or 1")
-    ap.add_argument("--env-step1", default="nksrtest")
-    ap.add_argument("--env-step2", default="pointmae")
-    ap.add_argument("--env-step3", default="pointmae")
-    ap.add_argument("--env-step4", default="qualiclip")
-    ap.add_argument("--env-step5", default="base")
+    ap.add_argument("--env-step1", default="ccrd-step1")
+    ap.add_argument("--env-step2", default="ccrd-step23")
+    ap.add_argument("--env-step3", default="ccrd-step23")
+    ap.add_argument("--env-step4", default="ccrd-step4")
+    ap.add_argument("--env-step5", default="ccrd-step5")
     ap.add_argument("--force", action="store_true", help="ignore existing artifacts and rerun everything")
     args = ap.parse_args()
 

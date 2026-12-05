@@ -5,7 +5,7 @@
 (predict.py and steps 1-5) never reads MOS, and no parameter is fitted from
 MOS. MOS is used only after scores are computed, to measure ranking quality.
 
-Usage (base environment):
+Usage (any environment with pandas / numpy / scipy):
     python evaluate_srcc.py --scores-csv scores.csv
     python evaluate_srcc.py --scores-csv our_method_sample_scores.csv \
         --score-col Q_our_method --out-dir report
@@ -54,7 +54,7 @@ def main() -> None:
         import numpy as np
         import pandas as pd
     except ImportError:
-        raise SystemExit("FATAL: pandas / numpy / scipy required (conda activate base)")
+        raise SystemExit("FATAL: pandas / numpy / scipy required (conda activate ccrd-step5)")
 
     path = args.scores_csv.expanduser().resolve()
     if not path.is_file():

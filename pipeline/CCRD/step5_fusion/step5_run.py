@@ -17,7 +17,7 @@ precision, so it always passes. MOS is only copied through by fuse into the
 output CSV; it enters no formula.
 
 Usage:
-    conda activate base
+    conda activate ccrd-step5
     python step5_run.py --geometry step3/patch_geometry.csv \
         --colour step4/e38_patch_scores.csv --out-dir OUT \
         [--dataset ccrd] [--sample-id NAME]

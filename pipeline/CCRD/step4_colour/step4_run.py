@@ -5,7 +5,7 @@ This file is the single-program form of step4: the thin driver and six modules
 (e38/e24/e25/e27/e28/e30) are merged here, keeping only the code used at run time.
 
 Usage (same as before the merge):
-    conda activate qualiclip
+    conda activate ccrd-step4
     python step4_run.py --pd Pd.ply --membership step3/patch_membership.npz \
         --views-dir step2/ccrd_6v_views/<sid> --out-dir OUT \
         [--dataset ccrd] [--sample-id NAME] [--device cuda] [--batch-size 64] [--force]
@@ -125,7 +125,7 @@ def precheck_pd(pd_path: Path) -> None:
     try:
         from plyfile import PlyData
     except ImportError:
-        raise SystemExit("FATAL: plyfile required (conda activate qualiclip)")
+        raise SystemExit("FATAL: plyfile required (conda activate ccrd-step4)")
     vertex = PlyData.read(str(pd_path))["vertex"].data
     names = set(vertex.dtype.names or ())
     required = {"x", "y", "z", "red", "green", "blue"}
@@ -212,7 +212,7 @@ def atomic_json(payload: dict, path: Path) -> None:
 
 
 
-# ============ e24_qualiclip_pointmae_color.py ============
+# ============ e24 color module ============
 # Manifests / id_map / color fields (bilateral filtering) / Pd rendering / field cache.
 # The QualiCLIP scoring chain was removed, so this file no longer needs torch/CLIP.
 
@@ -967,7 +967,7 @@ def add_input_args(p: argparse.ArgumentParser) -> None:
 
 
 
-# ============ e25_qualiclip_directional_patch.py ============
+# ============ e25 patch module ============
 # Keep only the two pure-geometry functions: anchor -> 2D support, square context crop.
 
 def projected_patch_supports(
@@ -1381,7 +1381,7 @@ def load_liqe(device: object, weight_path: Path) -> Tuple[object, object]:
     try:
         import pyiqa
     except ImportError as exc:
-        fail("pyiqa is missing; activate the qualiclip environment")
+        fail("pyiqa is missing; install it in the step4 environment")
         raise exc
     resolved = weight_path.expanduser().resolve()
     if not resolved.is_file():
