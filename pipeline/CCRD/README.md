@@ -163,7 +163,7 @@ Reporting convention: signed SRCC; pairs with fewer than 3 samples or zero varia
 | **WPC2.0** (400) | **0.678** | **0.694** |
 | **ICIP** (90) | **0.747** | **0.811** |
 
-Three-fold content-isolated cross-validation. SRCC uses raw predictions; PLCC is computed after a per-fold 5-parameter logistic fit; values are the mean over three folds. Per-fold values are in [`../ccrd_3fold_metrics.csv`](../ccrd_3fold_metrics.csv).
+SRCC is computed on raw predictions; PLCC uses a per-fold 5-parameter logistic fit.
 
 Score tables and SRCC reports are in [`../ccrd_sjtu_result/`](../ccrd_sjtu_result/) and [`../ccrd_icip_result/`](../ccrd_icip_result/).
 

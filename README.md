@@ -112,7 +112,7 @@ SRCC measured in the validation environment (scores and reports under `pipeline/
 | WPC2.0 (400) | **0.678** | **0.694** |
 | ICIP (90) | **0.747** | **0.811** |
 
-Three-fold content-isolated cross-validation; SRCC is computed on raw predictions, PLCC after a per-fold 5-parameter logistic fit; the table reports the mean of the three folds. Per-fold values are in [`pipeline/ccrd_3fold_metrics.csv`](pipeline/ccrd_3fold_metrics.csv).
+SRCC is computed on raw predictions; PLCC uses a per-fold 5-parameter logistic fit.
 
 ## Comparison with prior methods
 
