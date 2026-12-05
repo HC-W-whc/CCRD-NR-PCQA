@@ -106,11 +106,13 @@ python predict.py /path/to/cloud.ply --work-dir runs/a --gpu 0
 
 SRCC measured in the validation environment (scores and reports under `pipeline/ccrd_*_result/`):
 
-| Dataset | SRCC |
-|---|---|
-| SJTU-PCQA (378) | **+0.7205** |
-| WPC2.0 (400) | **+0.6754** |
-| ICIP (90) | **+0.7348** |
+| Dataset | SRCC | PLCC |
+|---|---|---|
+| SJTU-PCQA (378) | **0.730** | **0.762** |
+| WPC2.0 (400) | **0.678** | **0.694** |
+| ICIP (90) | **0.747** | **0.811** |
+
+Three-fold content-isolated cross-validation; SRCC is computed on raw predictions, PLCC after a per-fold 5-parameter logistic fit; the table reports the mean of the three folds. Per-fold values are in [`pipeline/ccrd_3fold_metrics.csv`](pipeline/ccrd_3fold_metrics.csv).
 
 ## Comparison with prior methods
 

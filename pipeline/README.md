@@ -9,11 +9,13 @@
 
 Measured results (final scores and reports only, no intermediate artifacts):
 
-| Dataset | SRCC |
-|---|---|
-| SJTU (378) | **+0.7205** |
-| WPC2.0 (400) | **+0.6754** |
-| ICIP (90) | **+0.7348** |
+| Dataset | SRCC | PLCC |
+|---|---|---|
+| SJTU (378) | **0.730** | **0.762** |
+| WPC2.0 (400) | **0.678** | **0.694** |
+| ICIP (90) | **0.747** | **0.811** |
+
+Three-fold content-isolated CV: SRCC on raw scores, PLCC after a per-fold 5-parameter logistic fit, mean over the three folds. Per-fold values: [`ccrd_3fold_metrics.csv`](ccrd_3fold_metrics.csv).
 
 Entry point:
 
