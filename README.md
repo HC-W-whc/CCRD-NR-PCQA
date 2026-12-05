@@ -85,7 +85,7 @@ See [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) for the full environment conten
 
 ### 2. Download weights
 
-The repository does not ship model weights (three files, ~724 MiB total, above GitHub's per-file limit). Follow [`docs/WEIGHTS.md`](docs/WEIGHTS.md) and place them here:
+Model weights are hosted externally (three files, ~724 MiB total). Download links and checksums are in [`docs/WEIGHTS.md`](docs/WEIGHTS.md); place them here:
 
 ```
 pipeline/CCRD/step1_nksr_reconstruction/weights/ks.pth

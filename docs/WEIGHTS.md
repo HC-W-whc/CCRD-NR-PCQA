@@ -1,22 +1,31 @@
 # Model weights
 
-This repository does not include model weights. Download them from their upstream release pages and place them at the paths below; file names must match exactly.
+The model weights are hosted externally; they are **not** stored in this repository. Download them from the links below and place each file at the listed path. File names must match exactly.
 
-| File | Destination | Bytes | SHA-256 |
-|---|---|---|---|
-| `ks.pth` | `pipeline/CCRD/step1_nksr_reconstruction/weights/ks.pth` | 57,601,367 | `c2edb6437d6485c2ed48a756523849628f0c34e232c601113ff657db8714e955` |
-| `pretrain.pth` | `pipeline/CCRD/step3_geometry/ckpts/pretrain.pth` | 348,288,755 | `27ded932bb0a2625d5a8eb006df199b2578598c774aee6d86b985300b6a5fd20` |
-| `liqe_mix.pt` | `pipeline/CCRD/step4_colour/weights/liqe_mix.pt` | 353,540,357 | `9bafcedc6df9ab703f88cc61c4985bf8b71add7f2bfa5c98717fb502d43c25cd` |
+| File | Download | Destination | Bytes | SHA-256 |
+|---|---|---|---|---|
+| `ks.pth` | [Hugging Face — NKSR ks.pth](https://huggingface.co/heiwang1997/nksr-checkpoints/resolve/main/checkpoints/ks.pth) | `pipeline/CCRD/step1_nksr_reconstruction/weights/ks.pth` | 57,601,367 | `c2edb6437d6485c2ed48a756523849628f0c34e232c601113ff657db8714e955` |
+| `pretrain.pth` | [GitHub release — Point-MAE pretrain.pth](https://github.com/Pang-Yatian/Point-MAE/releases/download/main/pretrain.pth) | `pipeline/CCRD/step3_geometry/ckpts/pretrain.pth` | 348,288,755 | `27ded932bb0a2625d5a8eb006df199b2578598c774aee6d86b985300b6a5fd20` |
+| `liqe_mix.pt` | [Hugging Face — pyiqa liqe_mix.pt](https://huggingface.co/chaofengc/IQA-PyTorch-Weights/resolve/main/liqe_mix.pt) | `pipeline/CCRD/step4_colour/weights/liqe_mix.pt` | 353,540,357 | `9bafcedc6df9ab703f88cc61c4985bf8b71add7f2bfa5c98717fb502d43c25cd` |
 
-## Sources
+Download with `curl`:
 
-| Weight | Upstream |
-|---|---|
-| `ks.pth` | NKSR (NVIDIA Toronto AI Lab): <https://github.com/nv-tlabs/NKSR> |
-| `pretrain.pth` | Point-MAE pretrained checkpoint (official repository) |
-| `liqe_mix.pt` | LIQE-mix via pyiqa / IQA-PyTorch: <https://github.com/chaofengc/IQA-PyTorch> |
+```bash
+mkdir -p pipeline/CCRD/step1_nksr_reconstruction/weights \
+         pipeline/CCRD/step3_geometry/ckpts \
+         pipeline/CCRD/step4_colour/weights
 
-`liqe_mix` can be downloaded by pyiqa directly:
+curl -L -o pipeline/CCRD/step1_nksr_reconstruction/weights/ks.pth \
+  https://huggingface.co/heiwang1997/nksr-checkpoints/resolve/main/checkpoints/ks.pth
+
+curl -L -o pipeline/CCRD/step3_geometry/ckpts/pretrain.pth \
+  https://github.com/Pang-Yatian/Point-MAE/releases/download/main/pretrain.pth
+
+curl -L -o pipeline/CCRD/step4_colour/weights/liqe_mix.pt \
+  https://huggingface.co/chaofengc/IQA-PyTorch-Weights/resolve/main/liqe_mix.pt
+```
+
+Alternatively, `liqe_mix.pt` can be fetched through pyiqa:
 
 ```bash
 python -c "import pyiqa; pyiqa.create_metric('liqe_mix', device='cpu')"
@@ -31,11 +40,12 @@ sha256sum pipeline/CCRD/step1_nksr_reconstruction/weights/ks.pth \
           pipeline/CCRD/step4_colour/weights/liqe_mix.pt
 ```
 
-If a hash does not match, check the upstream version first; do not simply rename and overwrite.
+If a hash does not match, re-download from the link above; do not rename an unrelated checkpoint.
 
-## Using Git LFS?
+## Notes
 
-`.gitignore` ignores `*.pth` and `*.pt` by default. If you must commit the weights, install Git LFS, add a `.gitattributes`, and remove the two corresponding lines from `.gitignore`. The three files total about 724 MiB, and `pretrain.pth` / `liqe_mix.pt` exceed GitHub's 100 MiB per-file limit for regular repositories.
+- The weights are external assets, so **no Git LFS and no GitHub Release are required** for this repository.
+- A download may require access to Hugging Face / GitHub. If you use a mirror, verify the SHA-256 values above.
 
 ## Licenses
 
