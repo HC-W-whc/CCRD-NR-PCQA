@@ -102,13 +102,6 @@ python predict.py /path/to/cloud.ply --work-dir runs/a --gpu 0
 
 `predict.py` uses only the standard library and launches each step with `conda run`; per-step logs go to `<work>/logs/step{1..5}.log`.
 
-### 4. Input requirements
-
-- Format: `.ply`; point cloud or triangle mesh
-- Attributes: vertices need `x y z` + `red green blue` (colors stored as 0–255)
-- No NaN/Inf coordinates; at least 32 points (tens of thousands recommended)
-- No normalization, centering, or denoising required
-
 ## Results
 
 SRCC measured in the validation environment (scores and reports under `pipeline/ccrd_*_result/`):
