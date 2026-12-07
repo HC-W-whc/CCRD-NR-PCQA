@@ -118,7 +118,7 @@ SRCC is computed on raw predictions; PLCC uses a per-fold 5-parameter logistic f
 
 ![Comparison with prior methods](ComparativeExperiments.png)
 
-SRCC / PLCC of representative FR-PCQA, supervised NR-PCQA, and training-free IQA methods on SJTU-PCQA, WPC2.0, and ICIP2020. This figure summarizes published baselines; CCRD's own measured scores are reported in the Results table above.
+SRCC / PLCC of representative FR-PCQA, supervised NR-PCQA, and training-free IQA methods, together with CCRD (Ours), on SJTU-PCQA, WPC2.0, and ICIP2020 under the same evaluation protocol. CCRD's scores are also listed in the Results table above.
 
 ## Notes
 
